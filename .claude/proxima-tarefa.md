@@ -19,7 +19,8 @@ Facts used by the `brenonery-proxima-tarefa` skill to find the queue. This file 
 
 ## Scope assumptions
 
-- Each Linear issue maps to one epic (E1 to E8) in the backlog.
+- Each epic (E1 to E8) in the backlog has one Linear issue. E2, E4 and E6 are containers: the actionable work is in their sub-issues, in order.
+- An epic with sub-issues moves to **Done** when its last sub-issue is done, because it blocks the next epic.
 - The MVP covers E1 to E7. E8, automatic spending categorization, comes after the MVP and has no milestone.
 - The base stack is fixed: Go with Gin, Python with FastAPI, React with Vite, PostgreSQL and Docker Compose.
 - Everything in the repository is written in English. Conversation with the project owner is in Brazilian Portuguese.

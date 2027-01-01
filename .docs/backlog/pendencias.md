@@ -2,7 +2,7 @@
 
 Legend: `[ ]` not started, `[~]` partial, `[x]` done.
 
-Epics are listed in execution order. Each one is an issue in Linear, in the **Transaction Intelligence Platform** project.
+Epics are listed in execution order. Each one is an issue in Linear, in the **Transaction Intelligence Platform** project. E2, E4 and E6 are split into sub-issues, done in order, with one pull request each.
 
 ## MVP: fraud detection pipeline
 
@@ -21,11 +21,10 @@ Linear: [BRE-133](https://linear.app/breno-nery/issue/BRE-133) · Functional: [i
 
 Linear: [BRE-134](https://linear.app/breno-nery/issue/BRE-134) · Functional: [ingestion](../funcional/README.md#1-transaction-ingestion) · Depends on: E1
 
-- [ ] Endpoint to submit a transaction, with validation and a clear error format
-- [ ] Idempotency guaranteed by the database
-- [ ] Batched writes with a bounded queue and backpressure
-- [ ] Graceful shutdown that finishes pending writes
-- [ ] Structured logs and runtime metrics
+- [ ] **E2.1** ([BRE-141](https://linear.app/breno-nery/issue/BRE-141)): Endpoint to submit a transaction, with validation, a clear error format and structured logs
+- [ ] **E2.2** ([BRE-142](https://linear.app/breno-nery/issue/BRE-142)): Idempotency guaranteed by the database
+- [ ] **E2.3** ([BRE-143](https://linear.app/breno-nery/issue/BRE-143)): Batched writes with a bounded queue, backpressure and a graceful shutdown that finishes pending writes
+- [ ] **E2.4** ([BRE-144](https://linear.app/breno-nery/issue/BRE-144)): Runtime metrics
 
 **Done when:** concurrent submissions with the same key create exactly one row, a reused key with different content is rejected, and stopping the service under load loses no acknowledged transaction.
 
@@ -46,12 +45,10 @@ Linear: [BRE-135](https://linear.app/breno-nery/issue/BRE-135) · Functional: [l
 
 Linear: [BRE-136](https://linear.app/breno-nery/issue/BRE-136) · Functional: [fraud detection](../funcional/README.md#3-fraud-detection) · Depends on: E3
 
-- [ ] Worker that picks up unassessed transactions without skipping or repeating any
-- [ ] Explainable rules for velocity, unusual amount and implausible location
-- [ ] Isolation Forest model, versioned together with the rules
-- [ ] Combined score, risk level and reasons
-- [ ] Alerts for high-risk transactions
-- [ ] Precision and recall report
+- [ ] **E4.1** ([BRE-145](https://linear.app/breno-nery/issue/BRE-145)): Worker that picks up unassessed transactions without skipping or repeating any, with the velocity rule
+- [ ] **E4.2** ([BRE-146](https://linear.app/breno-nery/issue/BRE-146)): Rules for unusual amount and implausible location, combined score, risk level, reasons, and alerts for high-risk transactions
+- [ ] **E4.3** ([BRE-147](https://linear.app/breno-nery/issue/BRE-147)): Precision and recall report, with the rules alone as the baseline
+- [ ] **E4.4** ([BRE-148](https://linear.app/breno-nery/issue/BRE-148)): Isolation Forest model, versioned together with the rules and compared with the baseline
 
 **Done when:** every stored transaction ends up with exactly one assessment per engine version, each flagged transaction shows its reasons, and precision and recall come from a reproducible command.
 
@@ -71,13 +68,11 @@ Linear: [BRE-137](https://linear.app/breno-nery/issue/BRE-137) · Functional: [m
 
 Linear: [BRE-138](https://linear.app/breno-nery/issue/BRE-138) · Functional: [dashboard](../funcional/README.md#5-administrative-dashboard) · Depends on: E5
 
-- [ ] Layout with period selection
-- [ ] Charts for financial volume, category distribution and risk evolution
-- [ ] Suspicious transactions list with the reasons for each one
-- [ ] Loading, empty and error states
-- [ ] Accessible charts, usable on small screens
+- [ ] **E6.1** ([BRE-149](https://linear.app/breno-nery/issue/BRE-149)): Layout with period selection, financial volume chart, and reusable loading, empty and error states
+- [ ] **E6.2** ([BRE-150](https://linear.app/breno-nery/issue/BRE-150)): Charts for category distribution and risk evolution
+- [ ] **E6.3** ([BRE-151](https://linear.app/breno-nery/issue/BRE-151)): Suspicious transactions list with the reasons for each one
 
-**Done when:** after a load generator run, all four views show data that matches the API, and stopping the analytics service shows an error state instead of a broken page.
+**Done when:** every view is accessible and usable on small screens, all four show data that matches the API after a load generator run, and stopping the analytics service shows an error state instead of a broken page.
 
 ### E7. Performance evidence and portfolio presentation
 

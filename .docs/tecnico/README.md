@@ -94,7 +94,7 @@ No table exists yet. Names and types are the starting point for the first migrat
 | `reasons` | `jsonb` | Rules triggered and the model's contribution |
 | `assessed_at` | `timestamptz` | |
 
-**`alerts`** (written by analytics): one row per high-risk assessment, unique by assessment.
+**`alerts`** (written by analytics): one row per high-risk transaction, unique by transaction, so a new engine version does not duplicate alerts.
 
 ## Design notes for the epics
 
