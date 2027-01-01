@@ -21,6 +21,28 @@ Fintech data pipeline: transaction ingestion in Go, fraud detection in Python, a
 - Backlog: `.docs/backlog/pendencias.md`
 - Linear project and facts for the next task: `.claude/proxima-tarefa.md`
 
+## Docker in worktrees
+
+By default, every checkout shares the same Compose project: same containers, same host ports and same database volume. Before running `docker compose` in a worktree, create a `.env` file at its root with its own project name and free host ports. Git ignores this file.
+
+```dotenv
+COMPOSE_PROJECT_NAME=tip-bre-133
+POSTGRES_PORT=5533
+INGESTION_PORT=8180
+ANALYTICS_PORT=8100
+DASHBOARD_PORT=3100
+```
+
+- Name the project after the issue: `tip-<issue>` for implementation and `tip-<issue>-review` for review. Each one needs its own ports.
+- The main checkout keeps the default name and ports. Never run `docker compose down -v` there as part of a task.
+- List the Compose project names among the artifacts created for the task.
+
+After the pull request is merged, and before removing the worktree, delete that project's containers, volume and images. Run it from the worktree, once per project, always with the explicit name:
+
+```bash
+docker compose -p tip-bre-133 down -v --rmi local
+```
+
 ## Checks
 
 Go and Python do not need to be installed on the host. Run from the repository root:
