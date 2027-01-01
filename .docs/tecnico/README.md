@@ -5,7 +5,7 @@ Status: **planned**, except where a section is marked as **in place**. Reasons b
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     LG["Load generator<br/>Go + Goroutines"] -->|HTTP| ING["Ingestion service<br/>Go + Gin"]
     ING -->|batched writes| PG[("PostgreSQL")]
     PG -->|unassessed transactions| WK["Analytics worker<br/>Python"]

@@ -22,7 +22,7 @@ It is a portfolio project about three engineering problems: **high-throughput in
 This is the target design. Today, each service runs on its own and only exposes a health check.
 
 ```mermaid
-flowchart LR
+flowchart TB
     LG["Load generator<br/>Go + Goroutines"] -->|HTTP| ING["Ingestion service<br/>Go + Gin"]
     ING -->|batched writes| PG[("PostgreSQL")]
     PG -->|unassessed transactions| WK["Analytics worker<br/>Python"]
